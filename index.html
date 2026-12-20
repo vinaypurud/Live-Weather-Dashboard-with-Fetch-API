@@ -3,84 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fieldnote Pricing</title>
+  <title>Live Weather Dashboard</title>
+  <meta name="description" content="Search any city and see live temperature and a 5-day forecast, powered by Open-Meteo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <section class="pricing" aria-labelledby="pricing-title">
-      <header class="pricing__head">
-        <h2 id="pricing-title">Pick the plan that fits your team</h2>
-        <p>Fieldnote keeps notes, tasks and files in one place. Change plans any time.</p>
+  <main class="app">
+    <header class="top">
+      <h1>Weather Dashboard</h1>
+      <p class="sub">Live conditions and a 5-day outlook for any city.</p>
+    </header>
 
-        <div class="toggle" role="group" aria-label="Billing cycle">
-          <button type="button" id="monthly" class="toggle__btn active" aria-pressed="true">Monthly</button>
-          <button type="button" id="yearly" class="toggle__btn" aria-pressed="false">
-            Yearly <span class="toggle__save">Save 20%</span>
-          </button>
-        </div>
-      </header>
+    <form id="form" class="search" novalidate>
+      <label for="city" class="visually-hidden">City name</label>
+      <input id="city" name="city" type="search" list="suggestions"
+             placeholder="Search a city, e.g. Pune" autocomplete="off"
+             maxlength="60" aria-describedby="status">
+      <datalist id="suggestions"></datalist>
+      <button id="submit" type="submit">Get weather</button>
+    </form>
 
-      <div class="cards">
-        <article class="card">
-          <h3 class="card__name">Starter</h3>
-          <p class="card__for">For one person getting organised.</p>
-          <p class="card__price">
-            <span class="currency">₹</span><span class="price" data-monthly="199" data-yearly="1910">199</span>
-            <span class="unit">per month</span>
-          </p>
-          <ul class="features">
-            <li>1 workspace</li>
-            <li>Up to 100 notes</li>
-            <li>2 GB file storage</li>
-            <li>Mobile and web apps</li>
-            <li>Email support</li>
-          </ul>
-          <a class="btn" href="#">Try Starter free</a>
-        </article>
+    <p id="status" class="status" role="status" aria-live="polite">Search for a city to see its weather.</p>
 
-        <article class="card card--popular">
-          <span class="ribbon ribbon--popular">Popular</span>
-          <h3 class="card__name">Pro</h3>
-          <p class="card__for">For freelancers and small projects.</p>
-          <p class="card__price">
-            <span class="currency">₹</span><span class="price" data-monthly="499" data-yearly="4790">499</span>
-            <span class="unit">per month</span>
-          </p>
-          <ul class="features">
-            <li>5 workspaces</li>
-            <li>Unlimited notes</li>
-            <li>50 GB file storage</li>
-            <li>Version history for 30 days</li>
-            <li>Priority email support</li>
-          </ul>
-          <a class="btn" href="#">Choose Pro</a>
-        </article>
+    <section id="current" class="current" aria-label="Current weather" hidden></section>
 
-        <article class="card">
-          <span class="ribbon ribbon--value">Best Value</span>
-          <h3 class="card__name">Team</h3>
-          <p class="card__for">For groups that work on things together.</p>
-          <p class="card__price">
-            <span class="currency">₹</span><span class="price" data-monthly="999" data-yearly="9590">999</span>
-            <span class="unit">per month</span>
-          </p>
-          <ul class="features">
-            <li>Unlimited workspaces</li>
-            <li>Up to 20 team members</li>
-            <li>500 GB shared storage</li>
-            <li>Roles and permissions</li>
-            <li>Live chat support</li>
-          </ul>
-          <a class="btn" href="#">Choose Team</a>
-        </article>
-      </div>
-
-      <p class="pricing__note">Sample prices for a fictional product. Yearly billing costs 20% less than 12 monthly payments.</p>
+    <section aria-label="5-day forecast">
+      <div id="forecast" class="forecast"></div>
     </section>
+
+    <footer class="foot">
+      Data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+    </footer>
   </main>
 
   <script src="script.js"></script>
