@@ -3,6 +3,8 @@
 A weather website that searches for any city and shows its live temperature, an icon for current conditions and a 5-day forecast. Built with plain HTML, CSS and JavaScript using the Fetch API and `async/await`. No framework and no API key.
 
 **Live app:** https://vinaypurud.github.io/Live-Weather-Dashboard-with-Fetch-API/
+
+
 **Code:** https://github.com/vinaypurud/Live-Weather-Dashboard-with-Fetch-API
 
 > InternCircle | Fullstack Web Development | Project 04
